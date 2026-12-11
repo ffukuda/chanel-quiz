@@ -33,43 +33,113 @@ const perfect = st => S.best[st.id] === st.qs.length;
 /* ---------- 図（オリジナルのイラスト。実物の写真やロゴの複製ではありません） ---------- */
 const INK = "currentColor", GOLD = "#c9a24a";
 const ART = {
-  "bag-inside": () => `<svg viewBox="0 0 320 200" role="img" aria-label="フラップを開けたバッグの内側の図">
-    <rect x="40" y="70" width="240" height="120" rx="10" fill="var(--surface)" stroke="${INK}" stroke-width="2"/>
-    <path d="M40 74 L60 14 H260 L280 74" fill="var(--sunk)" stroke="${INK}" stroke-width="2"/>
-    <rect x="95" y="92" width="130" height="58" rx="6" fill="none" stroke="${INK}" stroke-dasharray="5 4" stroke-width="1.6"/>
-    <text x="160" y="126" font-size="13" text-anchor="middle" fill="${INK}">内ポケット</text>
-    <rect x="198" y="134" width="22" height="11" fill="#fff" stroke="${INK}" stroke-width="1"/>
-    <circle cx="209" cy="139" r="16" fill="none" stroke="#c0392b" stroke-width="2.5"/>
-    <text x="236" y="174" font-size="12" fill="#c0392b">ここが多い</text>
-    <text x="160" y="46" font-size="13" text-anchor="middle" fill="${INK}">フラップ（開けた状態）</text>
+  "bag-inside": () => `<svg viewBox="0 0 340 220" role="img" aria-label="フラップを開けたバッグの内側の図">
+    <rect x="40" y="80" width="260" height="128" rx="10" fill="var(--surface)" stroke="${INK}" stroke-width="2"/>
+    <path d="M40 84 L62 16 H278 L300 84" fill="var(--sunk)" stroke="${INK}" stroke-width="2"/>
+    <text x="170" y="48" font-size="13" text-anchor="middle" fill="${INK}">フラップ（開けた状態）</text>
+    <rect x="100" y="100" width="140" height="62" rx="6" fill="none" stroke="${INK}" stroke-dasharray="5 4" stroke-width="1.6"/>
+    <text x="170" y="122" font-size="12" text-anchor="middle" fill="${INK}">内ポケット</text>
+    <rect x="200" y="140" width="26" height="13" fill="#fff" stroke="${INK}" stroke-width="1"/>
+    <circle cx="213" cy="146" r="17" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+    <text x="248" y="134" font-size="11" fill="#c0392b">① ポケットの奥</text>
+    <rect x="48" y="186" width="20" height="11" fill="#fff" stroke="${INK}" stroke-width="1"/>
+    <circle cx="58" cy="191" r="14" fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="78" y="202" font-size="11" fill="#c0392b">② 古い個体は底の隅や革タブ</text>
   </svg>`,
-  "plate": () => `<svg viewBox="0 0 320 150" role="img" aria-label="金属プレートのイメージ図">
-    <rect x="70" y="30" width="180" height="90" rx="6" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/>
-    <circle cx="160" cy="58" r="13" fill="none" stroke="#5c4510" stroke-width="2"/><text x="160" y="63" font-size="8" text-anchor="middle" fill="#5c4510">マーク</text>
-    <text x="160" y="100" font-size="17" text-anchor="middle" fill="#3b2c08" font-family="monospace" letter-spacing="2">A＊＊＊＊＊＊＊</text>
-    <text x="160" y="140" font-size="12" text-anchor="middle" fill="${INK}">幅 約3cm・英字で始まる8桁・NFCチップ内蔵</text>
+  "plate": () => `<svg viewBox="0 0 340 196" role="img" aria-label="金属プレートの説明図">
+    <rect x="90" y="24" width="160" height="96" rx="5" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/>
+    <rect x="94" y="28" width="152" height="88" rx="3" fill="none" stroke="#fff" stroke-opacity=".5"/>
+    <circle cx="170" cy="54" r="14" fill="none" stroke="#5c4510" stroke-width="2.2"/><circle cx="170" cy="54" r="5" fill="#5c4510"/>
+    <text x="170" y="98" font-size="16" text-anchor="middle" fill="#3b2c08" font-family="monospace" letter-spacing="2">A＊＊＊＊＊＊＊</text>
+    <line x1="90" y1="132" x2="250" y2="132" stroke="${INK}"/><line x1="90" y1="127" x2="90" y2="137" stroke="${INK}"/><line x1="250" y1="127" x2="250" y2="137" stroke="${INK}"/>
+    <text x="170" y="150" font-size="12" text-anchor="middle" fill="${INK}">幅 約3cm</text>
+    <text x="256" y="58" font-size="10.5" fill="${INK}">← マーク</text>
+    <text x="256" y="96" font-size="10.5" fill="${INK}">← 英字で</text><text x="268" y="110" font-size="10.5" fill="${INK}">始まる8桁</text>
+    <text x="170" y="170" font-size="10.5" text-anchor="middle" fill="var(--muted)">色は外側の金具と同じ・NFCチップ内蔵</text><text x="170" y="185" font-size="10.5" text-anchor="middle" fill="var(--muted)">（チップは店舗の専用端末でのみ読める）</text>
   </svg>`,
-  "sticker": () => `<svg viewBox="0 0 320 150" role="img" aria-label="シリアルシールのイメージ図">
-    <rect x="60" y="30" width="200" height="80" rx="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/>
-    <rect x="70" y="38" width="10" height="64" fill="#222"/>
-    <rect x="96" y="54" width="112" height="30" fill="none" stroke="#999" stroke-dasharray="3 3"/>
-    <text x="152" y="75" font-size="18" text-anchor="middle" fill="#111" font-family="monospace">＊＊＊＊＊＊＊＊</text>
-    <path d="M214 50 l14 14 M228 50 l-14 14" stroke="#999" stroke-width="1.5"/>
-    <text x="244" y="100" font-size="9" text-anchor="end" fill="#111" letter-spacing="1">BRAND</text>
-    <text x="160" y="135" font-size="12" text-anchor="middle" fill="${INK}">左に縦ライン・数字の周りに切れ目・×の切れ目</text>
+  "sticker": () => `<svg viewBox="0 0 340 250" role="img" aria-label="1998年ごろから2021年のシリアルシールの説明図">
+    <rect x="70" y="30" width="200" height="86" rx="3" fill="#fff" stroke="#999" stroke-width="1.4"/>
+    <rect x="70" y="30" width="200" height="86" rx="3" fill="#cfe3f5" fill-opacity=".25"/>
+    <rect x="80" y="38" width="10" height="70" fill="#222"/>
+    <rect x="102" y="56" width="120" height="32" fill="none" stroke="#999" stroke-dasharray="3 3"/>
+    <text x="162" y="79" font-size="18" text-anchor="middle" fill="#111" font-family="monospace">＊＊＊＊＊＊＊＊</text>
+    <path d="M232 44 l14 14 M246 44 l-14 14" stroke="#999" stroke-width="1.5"/>
+    <text x="258" y="108" font-size="8" text-anchor="end" fill="#111" letter-spacing="1">BRAND</text>
+    <g fill="${GOLD}">${[0,1,2,3,4,5,6,7,8,9].map(i=>`<circle cx="${100+i*16}" cy="${112}" r="1.3"/>`).join("")}</g>
+    <g font-size="11" fill="${INK}">
+      <text x="40" y="142">① 左に濃い縦ライン</text><text x="40" y="160">② 数字の周りに四角い切れ目</text>
+      <text x="40" y="178">③ 「×」の切れ目（剥がすと破れる）</text><text x="40" y="196">④ 右にブランドの文字</text>
+      <text x="40" y="214">⑤ 透明フィルム・下に細かい金ラメ</text><text x="40" y="232">⑥ ブラックライトで光る</text>
+    </g>
   </svg>`,
-  "card": () => `<svg viewBox="0 0 320 170" role="img" aria-label="ギャランティカードのイメージ図">
-    <rect x="50" y="20" width="220" height="130" rx="8" fill="#111" stroke="${GOLD}" stroke-width="3"/>
-    <circle cx="238" cy="46" r="14" fill="#333" stroke="#777"/><text x="238" y="50" font-size="9" text-anchor="middle" fill="#aaa">透かし</text>
-    <text x="70" y="60" font-size="11" fill="#fff">CERTIFICATE</text>
-    <text x="70" y="105" font-size="20" fill="${GOLD}" font-family="monospace">＊＊＊＊＊＊＊＊</text>
-    <text x="160" y="166" font-size="12" text-anchor="middle" fill="${INK}">黒地・白文字・番号は金色・縁は金色</text>
+  "sticker-eras": () => `<svg viewBox="0 0 340 170" role="img" aria-label="年代ごとのシリアルの形の比較図">
+    <g font-size="10" fill="${INK}" text-anchor="middle">
+      <rect x="10" y="30" width="72" height="40" fill="#fff" stroke="#999"/><text x="46" y="55" font-family="monospace" fill="#111">＊＊＊＊＊＊</text>
+      <text x="46" y="88">1984〜86年ごろ</text><text x="46" y="102">6桁・無地</text>
+      <rect x="92" y="30" width="72" height="40" fill="#fff" stroke="#999"/><rect x="96" y="34" width="5" height="32" fill="#222"/><text x="132" y="55" font-family="monospace" fill="#111">＊＊＊＊＊＊＊</text>
+      <text x="128" y="88">1986〜2005年ごろ</text><text x="128" y="102">7桁</text>
+      <rect x="174" y="30" width="72" height="40" fill="#fff" stroke="#999"/><rect x="178" y="34" width="5" height="32" fill="#222"/><text x="214" y="55" font-family="monospace" fill="#111">＊＊＊＊＊＊＊＊</text>
+      <text x="210" y="88">2005〜2021年ごろ</text><text x="210" y="102">8桁</text>
+      <rect x="258" y="30" width="72" height="40" rx="3" fill="${GOLD}" stroke="#8a6a20"/><circle cx="294" cy="42" r="6" fill="none" stroke="#5c4510" stroke-width="1.5"/><text x="294" y="63" font-family="monospace" fill="#3b2c08">A＊＊＊＊＊＊＊</text>
+      <text x="294" y="88">2021年ごろ〜</text><text x="294" y="102">金属プレート</text>
+    </g>
+    <text x="170" y="140" font-size="11" text-anchor="middle" fill="var(--muted)">1980年代半ばより前の本物にはシールがない</text>
+    <text x="170" y="158" font-size="11" text-anchor="middle" fill="var(--muted)">年代はシャネル公式の発表ではなく目安</text>
   </svg>`,
-  "screw": () => `<svg viewBox="0 0 320 150" role="img" aria-label="マイナスネジとプラスネジの比較図">
-    <circle cx="100" cy="65" r="34" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/><rect x="70" y="60" width="60" height="10" rx="2" fill="#5c4510"/>
-    <circle cx="220" cy="65" r="34" fill="#bbb" stroke="#777" stroke-width="2"/><rect x="190" y="60" width="60" height="10" rx="2" fill="#555"/><rect x="215" y="35" width="10" height="60" rx="2" fill="#555"/>
-    <text x="100" y="125" font-size="14" text-anchor="middle" fill="${INK}">マイナスネジ</text>
-    <text x="220" y="125" font-size="14" text-anchor="middle" fill="${INK}">プラスネジ</text>
+  "card": () => `<svg viewBox="0 0 340 236" role="img" aria-label="ギャランティカードの説明図">
+    <rect x="60" y="20" width="220" height="132" rx="8" fill="#111" stroke="${GOLD}" stroke-width="3"/>
+    <circle cx="250" cy="46" r="14" fill="#2a2a2a" stroke="#888"/><circle cx="250" cy="46" r="6" fill="none" stroke="#555"/>
+    <text x="80" y="58" font-size="11" fill="#fff" letter-spacing="1">CERTIFICATE</text>
+    <rect x="76" y="66" width="120" height="2" fill="#444"/><rect x="76" y="74" width="90" height="2" fill="#444"/>
+    <text x="80" y="118" font-size="20" fill="${GOLD}" font-family="monospace">＊＊＊＊＊＊＊＊</text>
+    <g font-size="11" fill="${INK}">
+      <text x="40" y="172">① 黒地に白文字・縁は金色</text><text x="40" y="190">② 番号は金色（本体と同じ番号）</text>
+      <text x="40" y="208">③ 右上の丸に透かし（角度で見え隠れ）</text><text x="40" y="226">④ 2021年5月ごろ廃止</text>
+    </g>
+  </svg>`,
+  "screw": () => `<svg viewBox="0 0 340 160" role="img" aria-label="マイナスネジとプラスネジとトルクスネジの比較図">
+    <g><circle cx="70" cy="62" r="32" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/><rect x="42" y="57" width="56" height="10" rx="2" fill="#5c4510"/></g>
+    <g><circle cx="170" cy="62" r="32" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/><path d="M170 40 l5 13 13 -4 -8 11 8 11 -13 -4 -5 13 -5 -13 -13 4 8 -11 -8 -11 13 4z" fill="#5c4510"/></g>
+    <g><circle cx="270" cy="62" r="32" fill="#bbb" stroke="#777" stroke-width="2"/><rect x="242" y="57" width="56" height="10" rx="2" fill="#555"/><rect x="265" y="34" width="10" height="56" rx="2" fill="#555"/></g>
+    <g font-size="12.5" text-anchor="middle" fill="${INK}"><text x="70" y="118">マイナスネジ</text><text x="170" y="118">トルクス（星形）</text><text x="270" y="118">プラスネジ</text></g>
+    <g font-size="11" text-anchor="middle"><text x="70" y="136" fill="var(--ok)">基本はこれ</text><text x="170" y="136" fill="var(--ok)">一部モデル</text><text x="270" y="136" fill="var(--ng)">要注意</text></g>
+  </svg>`,
+  "turnlock-back": () => `<svg viewBox="0 0 340 182" role="img" aria-label="ターンロックの裏側の説明図">
+    <rect x="80" y="20" width="180" height="90" rx="10" fill="${GOLD}" stroke="#8a6a20" stroke-width="2"/>
+    <circle cx="100" cy="65" r="9" fill="#d9b860" stroke="#8a6a20"/><rect x="93" y="63" width="14" height="4" fill="#5c4510"/>
+    <circle cx="240" cy="65" r="9" fill="#d9b860" stroke="#8a6a20"/><rect x="233" y="63" width="14" height="4" fill="#5c4510"/>
+    <text x="143" y="70" font-size="11" text-anchor="middle" fill="#3b2c08">CHANEL</text>
+    <text x="203" y="70" font-size="11" text-anchor="middle" fill="#3b2c08">PARIS</text>
+    <g font-size="11" fill="${INK}"><text x="40" y="134">① 左にCHANEL・右にPARIS</text><text x="40" y="152">② マイナスネジ2本で留める</text>
+    <text x="40" y="170">③ ネジが浮く・ロックが傾くのは要注意</text></g>
+  </svg>`,
+  "inner-logo": () => `<svg viewBox="0 0 340 200" role="img" aria-label="内側のロゴ刻印の位置の説明図">
+    <rect x="40" y="14" width="260" height="120" rx="8" fill="#e9e2d6" stroke="#b8ad9b"/>
+    <circle cx="150" cy="44" r="16" fill="none" stroke="#8a6a20" stroke-width="3"/><circle cx="190" cy="44" r="16" fill="none" stroke="#8a6a20" stroke-width="3"/>
+    <text x="170" y="96" font-size="17" text-anchor="middle" fill="#8a6a20" letter-spacing="3">BRAND</text>
+    <text x="170" y="116" font-size="9" text-anchor="middle" fill="#8a6a20" letter-spacing="1">MADE IN FRANCE</text>
+    <line x1="230" y1="60" x2="230" y2="82" stroke="#c0392b" stroke-width="1.5"/><text x="236" y="76" font-size="10" fill="#c0392b">約1.5cm</text>
+    <line x1="134" y1="26" x2="206" y2="26" stroke="#c0392b" stroke-width="1.5"/><text x="210" y="24" font-size="10" fill="#c0392b">マークの幅 約3.3cm</text>
+    <g font-size="10.5" fill="${INK}"><text x="20" y="156">① マークの約1.5cm下にロゴの文字</text><text x="20" y="174">② 偽物は金が緑がかる・文字が細い・間隔が不揃い</text></g>
+    <text x="20" y="192" font-size="9.5" fill="var(--muted)">※マークは位置を示す説明用の図です</text>
+  </svg>`,
+  "acc-plate": () => `<svg viewBox="0 0 340 190" role="img" aria-label="アクセサリーの刻印プレートの説明図">
+    <g text-anchor="middle">
+      <ellipse cx="58" cy="60" rx="34" ry="24" fill="${GOLD}" stroke="#8a6a20"/><text x="58" y="57" font-size="8" fill="#3b2c08">BRAND</text><text x="58" y="69" font-size="7" fill="#3b2c08">MADE IN FRANCE</text>
+      <text x="58" y="102" font-size="10.5" fill="${INK}">丸型プレート</text><text x="58" y="117" font-size="9" fill="var(--muted)">1954〜85年ごろ</text>
+      <ellipse cx="170" cy="60" rx="24" ry="16" fill="${GOLD}" stroke="#8a6a20"/><text x="170" y="64" font-size="10" fill="#3b2c08">2 5</text>
+      <text x="170" y="102" font-size="10.5" fill="${INK}">豆プレート</text><text x="170" y="117" font-size="9" fill="var(--muted)">1986〜92年ごろ</text><text x="170" y="130" font-size="9" fill="var(--muted)">（21〜27）</text>
+      <rect x="247" y="40" width="70" height="38" rx="6" fill="${GOLD}" stroke="#8a6a20"/><text x="282" y="56" font-size="11" fill="#3b2c08">97 A</text><text x="282" y="70" font-size="7" fill="#3b2c08">MADE IN FRANCE</text>
+      <text x="282" y="102" font-size="10.5" fill="${INK}">シーズン</text><text x="282" y="117" font-size="9" fill="var(--muted)">1993年ごろ〜</text>
+    </g>
+    <g font-size="11" fill="${INK}"><text x="20" y="156">A＝秋冬　P＝春夏　C＝クルーズ</text><text x="20" y="176">2010年代以降は「D20C」のように英字＋年＋シーズン</text></g>
+  </svg>`,
+  "coco-crush": () => `<svg viewBox="0 0 340 170" role="img" aria-label="ココクラッシュのリングの刻印位置の説明図">
+    <ellipse cx="120" cy="72" rx="78" ry="46" fill="none" stroke="${GOLD}" stroke-width="18"/>
+    <ellipse cx="120" cy="72" rx="69" ry="38" fill="none" stroke="#8a6a20" stroke-width="1"/>
+    <text x="120" y="80" font-size="10" text-anchor="middle" fill="#8a6a20" letter-spacing="1">BRAND 750 ＊＊＊＊ 52</text>
+    <g font-size="11" fill="${INK}"><text x="215" y="50">リングの内側に</text><text x="215" y="66">・ブランド名</text><text x="215" y="82">・750（18金）</text><text x="215" y="98">・個体番号</text><text x="215" y="114">・サイズ</text></g>
+    <text x="170" y="152" font-size="11" text-anchor="middle" fill="var(--ng)">「96P」のようなシーズン記号は入らない</text>
   </svg>`
 };
 const PH = window.CQ_PHOTOS || {};
@@ -85,6 +155,8 @@ function zoom(key){
   d.onclick = close; document.addEventListener("keydown", ek);
   document.body.appendChild(d); d.querySelector("button").focus();
 }
+const LN = window.CQ_LINKS || {};
+function links(keys){ if (!keys || !keys.length) return ""; return `<div class="links"><b>実物の写真を見る（外部サイト）</b>${keys.filter(k => LN[k]).map(k => `<a href="${esc(LN[k][1])}" target="_blank" rel="noopener">${esc(LN[k][0])} ↗</a>`).join("")}</div>`; }
 function figure(key){ return key && ART[key] ? `<div class="fig">${ART[key]()}<small>図はイメージのイラストです</small></div>` : ""; }
 
 /* ---------- 画面：ホーム ---------- */
@@ -169,7 +241,7 @@ function linkTerms(text){
 view.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (z) { e.preventDefault(); zoom(z.dataset.zoom); } });
 view.addEventListener("click", e => { const b = e.target.closest(".tl"); if (!b) return; const box = b.closest(".explain, .card"); const g = GL[b.dataset.gl]; let pop = box.querySelector(".gl-pop"); if (pop && pop.dataset.gl === b.dataset.gl) { pop.remove(); return; } if (!pop) { pop = document.createElement("div"); pop.className = "gl-pop"; b.closest("p").after(pop); } pop.dataset.gl = b.dataset.gl; pop.innerHTML = `<b>${esc(g.t)}</b>${esc(g.d)}`; });
 function explainHTML(q){
-  return `<p>${linkTerms(q.e)}</p>${figure(q.img)}${q.ph?"":miniPhoto(q.ep)}${q.tip?`<div class="tip"><b>買取の現場メモ</b>${esc(q.tip)}</div>`:""}<div class="src">${esc(partOf(q.stage.chapter.part).name)}・${esc(q.stage.chapter.title)}</div>`;
+  return `<p>${linkTerms(q.e)}</p>${figure(q.img)}${q.ph?"":miniPhoto(q.ep)}${links(q.ln)}${q.tip?`<div class="tip"><b>買取の現場メモ</b>${esc(q.tip)}</div>`:""}<div class="src">${esc(partOf(q.stage.chapter.part).name)}・${esc(q.stage.chapter.title)}</div>`;
 }
 function quizStep(run){
   if (run.i >= run.qs.length) return result(run);
@@ -280,7 +352,7 @@ const tbl = (head, rows) => `<div class="tscroll"><table class="tbl"><thead><tr>
 function ref(){
   setNav("ref");
   view.innerHTML = `<section class="panel ref"><h2 style="font-size:20px">早見表</h2><p class="note" style="margin:0">年代はシャネル公式の発表ではなく、中古販売店の解説をもとにした<b>目安</b>です。出典によって1〜2年ずれることがあります。</p></section>
-  <section class="ref"><h3>シリアルの桁数と時代</h3>${tbl(["時代（目安）","形式","ポイント"],[
+  <section class="ref"><h3>シリアルの桁数と時代</h3>${figure("sticker-eras")}${tbl(["時代（目安）","形式","ポイント"],[
     ["1980年代半ばより前","シールなし","この時代の本物にはシールがない"],
     ["1984〜1986年ごろ","6桁","白地に黒数字の無地シール"],
     ["1986〜2005年ごろ","7桁","先頭1桁で年の目安"],
@@ -290,8 +362,8 @@ function ref(){
     ["0","1986〜1988","15","2011"],["1","1989〜1991","16","2012"],["2","1991〜1994","17","2012〜2013"],["3","1994〜1996","18","2013〜2014"],
     ["4","1996〜1997","19","2014"],["5","1997〜1999","20","2014〜2015"],["6","2000〜2002","21","2015〜2016"],["7","2002〜2003","22","2016〜2017"],
     ["8","2003〜2004","23","2017"],["9","2004〜2005","24","2017〜2018"],["10","2005〜2006","25","2018"],["11","2006〜2008","26","2018〜2019"],
-    ["12","2008〜2009","27〜29","2019"],["13","2009〜2010","30","2020"],["14","2010〜2011","31〜32","2021ごろ（最後のシール）"]])}<p class="note">表はRebagの整理による目安です。</p></section>
-  <section class="ref"><h3>シリアルの場所</h3>${tbl(["商品","シール時代（〜2021年ごろ）","プレート時代（2021年ごろ〜）"],[
+    ["12","2008〜2009","27〜29","2019"],["13","2009〜2010","30","2020"],["14","2010〜2011","31〜32","2021ごろ（最後のシール）"]])}<p class="note">表はRebagの整理による目安です。</p>${links(["serial","seal","card","plate"])}</section>
+  <section class="ref"><h3>シリアルの場所</h3>${figure("bag-inside")}${tbl(["商品","シール時代（〜2021年ごろ）","プレート時代（2021年ごろ〜）"],[
     ["マトラッセ（11.12・2.55）","内ポケットの奥、内側の背面・側面の裏地。古い個体は底の隅や革タブ","内側の背面寄りの裏地"],
     ["ボーイシャネル","内側背面（内ポケット）や内側のマチ付近","フラップ側の内ポケット"],
     ["WOC","内側フラップの革、カードスロット付近の裏地","ファスナー付きポケットの中"],
@@ -302,7 +374,9 @@ function ref(){
   <section class="ref"><h3>アクセサリーの刻印と年代</h3>${tbl(["年代（目安）","刻印","例"],[
     ["1954〜1985年ごろ","直接刻印、丸型・長方形プレート","年・シーズンなし"],["1986〜1992年ごろ","豆プレート","21〜27の数字コード"],
     ["1993〜1999年ごろ","年の下2桁＋シーズン","97A"],["2000年代","同上","02P、05A、08C"],["2010年代以降","英字＋年＋シーズン","D20C（先頭の英字は年代と無関係）"]])}
-    <p class="note">A＝秋冬、P＝春夏、C＝クルーズ。ファインジュエリー（ココ クラッシュ等）にはシーズン記号は入りません。</p></section>
+    ${figure("acc-plate")}${links(["acc","accyear","crush"])}<p class="note">A＝秋冬、P＝春夏、C＝クルーズ。ファインジュエリー（ココ クラッシュ等）にはシーズン記号は入りません。</p></section>
+  <section class="ref"><h3>シール・カード・プレートの見た目</h3>${figure("sticker")}${figure("card")}${figure("plate")}</section>
+  <section class="ref"><h3>金具と内側の刻印</h3>${figure("turnlock-back")}${figure("screw")}${figure("inner-logo")}${links(["matelasse","legit"])}</section>
   <section class="ref"><h3>バッグの主なライン</h3>${tbl(["ライン","登場","特徴"],[
     ["2.55","1955年2月","マドモアゼルロック、オールチェーン"],["クラシック 11.12","1983年","CCターンロック、革を編み込んだチェーン（A01112）"],
     ["ボーイシャネル","2011-12年秋冬","角ばった金具、太いチェーン"],["シャネル 19","2019年","大きめキルティング、3色ミックスチェーン"],
