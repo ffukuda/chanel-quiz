@@ -73,7 +73,7 @@ const ART = {
   </svg>`
 };
 const PH = window.CQ_PHOTOS || {};
-const credit = p => `写真：${esc(p.by)}／${esc(p.lic)}（Wikimedia Commons）`;
+const credit = p => `写真：${esc(p.by)}／${esc(p.lic)}（${esc(p.site||"Wikimedia Commons")}）`;
 function photo(key){ const p = PH[key]; if (!p) return ""; return `<figure class="ph"><button class="zimg plain" data-zoom="${key}" aria-label="写真を拡大"><img src="${p.f}" alt="問題の写真" loading="lazy" decoding="async"></button><figcaption>${credit(p)}</figcaption></figure>`; }
 function miniPhoto(key){ const p = PH[key]; if (!p) return ""; return `<figure class="ph mini" data-zoom="${key}" style="cursor:zoom-in"><img src="${p.f}" alt="${esc(p.n)}の写真" loading="lazy" decoding="async"><figcaption><b>実物の写真：${esc(p.n)}</b>${credit(p)}</figcaption></figure>`; }
 function zoom(key){
@@ -317,7 +317,7 @@ function sources(){
   view.innerHTML = `<section class="panel srcs"><h2 style="font-size:20px">出典・注意事項</h2>
     <p class="note" style="margin:0">問題は下の公開情報をもとに作成しました。シャネル公式は年代表や見分け方の詳細を公表していないため、年代や数値は中古販売店などの解説による目安です。実際の真贋判断は、複数のポイントと専門家の確認で行ってください。図はオリジナルのイメージイラストです。</p>
     <ul>${(window.CQ_SOURCES||[]).map(([n,u]) => `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</li>`).join("")}</ul></section>
-    <section class="panel"><h2 style="font-size:20px">写真の出典</h2><p class="note" style="margin:0">写真は自由に利用できるライセンスで公開されている Wikimedia Commons の写真です。表示のため縮小・トリミングしています。シャネル社とは関係のない撮影者による写真です。</p></section>
+    <section class="panel"><h2 style="font-size:20px">写真の出典</h2><p class="note" style="margin:0">写真は自由に利用できるライセンス（CC）で公開されている Wikimedia Commons と Flickr の写真です。表示のため縮小・トリミングしています。シャネル社とは関係のない撮影者による写真です。</p></section>
     <div class="credits">${Object.keys(PH).map(k => { const p = PH[k]; return `<div class="credit"><img src="${p.f}" alt="${esc(p.n)}" loading="lazy" decoding="async"><div><b>${esc(p.n)}</b>撮影：${esc(p.by)}<br>ライセンス：<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a><br><a href="${esc(p.src)}" target="_blank" rel="noopener">元の写真を見る</a></div></div>`; }).join("")}</div>`;
   window.scrollTo(0, 0);
 }
@@ -329,6 +329,6 @@ document.getElementById("nav-ref").onclick = ref;
 document.getElementById("nav-book").onclick = () => book("all");
 document.getElementById("nav-glos").onclick = glossary;
 document.getElementById("nav-src").onclick = sources;
-document.getElementById("foot").textContent = `収録：${ALL.length}問・${STAGES.length}ステージ（${D.updated}更新）。記録はこの端末のブラウザに保存されます。年代は公式ではなく目安です。写真は Wikimedia Commons（出典は「出典」ページに掲載）、図はイメージのイラストです。`;
+document.getElementById("foot").textContent = `収録：${ALL.length}問・${STAGES.length}ステージ（${D.updated}更新）。記録はこの端末のブラウザに保存されます。年代は公式ではなく目安です。写真は Wikimedia Commons・Flickr のCC写真（出典は「出典」ページに掲載）、図はイメージのイラストです。`;
 home();
 })();

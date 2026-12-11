@@ -1,4 +1,4 @@
-/* 写真：Wikimedia Commons の自由ライセンス写真（表示のため縮小・トリミング）。
+/* 写真：Wikimedia Commons・Flickr の自由ライセンス（CC）写真（表示のため縮小・トリミング）。
    f:ファイル, n:写っているもの, by:撮影者, lic:ライセンス, lu:ライセンスURL, src:元ページ */
 window.CQ_PHOTOS = {
  "classic-flap-beige": {f:"photos/classic-flap-beige.jpg", n:"クラシック フラップ（ベージュ）", by:"Liu Wen Cheng", lic:"CC BY-SA 2.0", lu:"https://creativecommons.org/licenses/by-sa/2.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_2.55.jpg"},
@@ -10,5 +10,8 @@ window.CQ_PHOTOS = {
  "cambon": {f:"photos/cambon.jpg", n:"カンボンライン", by:"Sandra Cohen-Rose and Colin Rose", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_Purse_(1363267249).jpg"},
  "pearl-necklace": {f:"photos/pearl-necklace.jpg", n:"パールとCCモチーフのネックレス", by:"Heritagecultural", lic:"CC BY-SA 4.0", lu:"https://creativecommons.org/licenses/by-sa/4.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_pearl_necklace_LOT_4264_AW_Auctions.jpg"},
  "rue-cambon": {f:"photos/rue-cambon.jpg", n:"パリ・カンボン通りのシャネル本店", by:"ashton", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_boutique,_Rue_Cambon,_Paris_2009.jpg"},
- "cambon-window": {f:"photos/cambon-window.jpg", n:"カンボン通りのショーウィンドウ", by:"Chris Waits", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_Display,_Rue_Cambon,_Paris_April_2011.jpg"}
+ "cambon-window": {f:"photos/cambon-window.jpg", n:"カンボン通りのショーウィンドウ", by:"Chris Waits", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://commons.wikimedia.org/wiki/File:Chanel_Display,_Rue_Cambon,_Paris_April_2011.jpg"},
+ "gst-and-jumbo": {f:"photos/gst-and-jumbo.jpg", n:"GST（右・ピンク）とジャンボフラップ（左）", by:"Yvette Ilagan", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://www.flickr.com/photos/36321464@N00/590480030", site:"Flickr"},
+ "shoes-camellia": {f:"photos/shoes-camellia.jpg", n:"カメリアのパンプス", by:"www.bluewaikiki.com", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://www.flickr.com/photos/85356407@N00/3207083707", site:"Flickr"},
+ "classic-flap-street": {f:"photos/classic-flap-street.jpg", n:"クラシック フラップ（黒）", by:"Betül Yıldız", lic:"CC BY 2.0", lu:"https://creativecommons.org/licenses/by/2.0", src:"https://www.flickr.com/photos/46053585@N02/35799469944", site:"Flickr"}
 };
