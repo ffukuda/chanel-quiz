@@ -72,6 +72,19 @@ const ART = {
     <text x="220" y="125" font-size="14" text-anchor="middle" fill="${INK}">プラスネジ</text>
   </svg>`
 };
+const PH = window.CQ_PHOTOS || {};
+const credit = p => `写真：${esc(p.by)}／${esc(p.lic)}（Wikimedia Commons）`;
+function photo(key){ const p = PH[key]; if (!p) return ""; return `<figure class="ph"><button class="zimg plain" data-zoom="${key}" aria-label="写真を拡大"><img src="${p.f}" alt="問題の写真" loading="lazy" decoding="async"></button><figcaption>${credit(p)}</figcaption></figure>`; }
+function miniPhoto(key){ const p = PH[key]; if (!p) return ""; return `<figure class="ph mini" data-zoom="${key}" style="cursor:zoom-in"><img src="${p.f}" alt="${esc(p.n)}の写真" loading="lazy" decoding="async"><figcaption><b>実物の写真：${esc(p.n)}</b>${credit(p)}</figcaption></figure>`; }
+function zoom(key){
+  const p = PH[key]; if (!p) return;
+  const d = document.createElement("div"); d.className = "lightbox"; d.setAttribute("role","dialog"); d.setAttribute("aria-label","写真の拡大");
+  d.innerHTML = `<figure><img src="${p.f}" alt=""><figcaption>${credit(p)}</figcaption></figure><button class="btn sub" aria-label="閉じる">閉じる</button>`;
+  const close = () => { d.remove(); document.removeEventListener("keydown", ek); };
+  const ek = e => { if (e.key === "Escape") close(); };
+  d.onclick = close; document.addEventListener("keydown", ek);
+  document.body.appendChild(d); d.querySelector("button").focus();
+}
 function figure(key){ return key && ART[key] ? `<div class="fig">${ART[key]()}<small>図はイメージのイラストです</small></div>` : ""; }
 
 /* ---------- 画面：ホーム ---------- */
@@ -98,6 +111,7 @@ function home(part){
     <li><b>「商品編」</b>はバッグ・財布・アクセサリーのラインと、シリアルや刻印の場所。<b>「真贋編」</b>は真贋の取り方です。上のボタンで切り替えます。</li>
     <li><b>「4択で挑戦」</b>で問題を解きます。8割以上正解でクリア。答えるたびに解説が出ます。</li>
     <li><b>「一問一答」</b>は答えを思い浮かべてからめくる暗記用です。まちがえた問題は「苦手を復習」にたまります。</li>
+    <li><b>「写真編」</b>は実物の写真を見て答えるステージです。写真はタップすると大きくなります。</li>
     <li><b>「早見表」</b>でシリアルの年代表や位置をまとめて見られます。年代は公式ではなく<b>目安</b>です。</li></ol></details>`;
   const next = PST.find(st => !cleared(st));
   if (next) h += `<section class="next" aria-label="次のおすすめ"><div><small>${done?"次はここから":"まずはここから"}</small><b>STAGE ${next.no}　${esc(next.title)}</b><span>${lab(next.chapter)}「${esc(next.chapter.title)}」・${next.qs.length}問</span></div><button class="btn" data-quiz="${next.id}">はじめる</button></section>`;
@@ -152,15 +166,16 @@ function linkTerms(text){
   const t = esc(text); if (!GLRE) return t; const used = new Set();
   return t.replace(GLRE, m => { const i = GLMAP[m]; if (used.has(i) || used.size >= 3) return m; used.add(i); return `<button class="tl" data-gl="${i}">${m}</button>`; });
 }
+view.addEventListener("click", e => { const z = e.target.closest("[data-zoom]"); if (z) { e.preventDefault(); zoom(z.dataset.zoom); } });
 view.addEventListener("click", e => { const b = e.target.closest(".tl"); if (!b) return; const box = b.closest(".explain, .card"); const g = GL[b.dataset.gl]; let pop = box.querySelector(".gl-pop"); if (pop && pop.dataset.gl === b.dataset.gl) { pop.remove(); return; } if (!pop) { pop = document.createElement("div"); pop.className = "gl-pop"; b.closest("p").after(pop); } pop.dataset.gl = b.dataset.gl; pop.innerHTML = `<b>${esc(g.t)}</b>${esc(g.d)}`; });
 function explainHTML(q){
-  return `<p>${linkTerms(q.e)}</p>${figure(q.img)}${q.tip?`<div class="tip"><b>買取の現場メモ</b>${esc(q.tip)}</div>`:""}<div class="src">${esc(partOf(q.stage.chapter.part).name)}・${esc(q.stage.chapter.title)}</div>`;
+  return `<p>${linkTerms(q.e)}</p>${figure(q.img)}${q.ph?"":miniPhoto(q.ep)}${q.tip?`<div class="tip"><b>買取の現場メモ</b>${esc(q.tip)}</div>`:""}<div class="src">${esc(partOf(q.stage.chapter.part).name)}・${esc(q.stage.chapter.title)}</div>`;
 }
 function quizStep(run){
   if (run.i >= run.qs.length) return result(run);
   const q = run.qs[run.i];
   view.innerHTML = header(run) + `<section class="card"><div class="qlabel">第${run.i+1}問${run.streak>=3?`<span class="streak">${run.streak}問連続正解中</span>`:""}</div>
-    <p class="q">${esc(q.q)}</p>
+    <p class="q">${esc(q.q)}</p>${photo(q.ph)}
     <div class="choices">${q.choices.map((c,i)=>`<button class="choice" data-i="${i}"><span class="k">${MARK[i]}</span><span>${esc(c)}</span></button>`).join("")}</div>
     <div id="fb"></div></section>`;
   bindQuit();
@@ -184,7 +199,7 @@ function cardStep(run){
   if (run.i >= run.qs.length) return result(run);
   const q = run.qs[run.i];
   view.innerHTML = header(run) + `<section class="card"><div class="qlabel">一問一答・第${run.i+1}問</div>
-    <p class="q">${esc(q.q)}</p>
+    <p class="q">${esc(q.q)}</p>${photo(q.ph)}
     ${/どれ|どっち|入らない|正しい|どう|は？$/.test(q.q)?`<div class="hintc">${q.choices.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`:""}
     <div id="back"><button class="btn" id="flip" style="width:100%">答えを見る</button><p class="flip-hint">頭の中で答えてから、ボタンを押してください</p></div></section>`;
   bindQuit();
@@ -236,7 +251,7 @@ function book(chId){
     h += `<section class="bchapter"><div class="ch-head"><span class="ch-no">${lab(ch)}</span><h2>${esc(ch.title)}</h2><span class="meta">${esc(partOf(ch.part).name)}</span></div>`;
     ch.stages.forEach(st => {
       h += `<div class="bstage" style="margin-top:18px"><h3>STAGE ${st.no}　${esc(st.title)}　<span class="stars">${"★".repeat(st.star)}</span></h3>
-        ${st.qs.map((q,i)=>`<div class="bq"><p>問${i+1}．${esc(q.q)}</p><ol>${q.choices.map((c,j)=>`<li>${MARK[j]}．${esc(c)}</li>`).join("")}</ol></div>`).join("")}
+        ${st.qs.map((q,i)=>`<div class="bq"><p>問${i+1}．${esc(q.q)}</p>${q.ph&&PH[q.ph]?`<div class="fig"><img src="${PH[q.ph].f}" alt="" loading="lazy"></div>`:""}<ol>${q.choices.map((c,j)=>`<li>${MARK[j]}．${esc(c)}</li>`).join("")}</ol></div>`).join("")}
         <div class="ans"><h4>解答・解説</h4><ol>${st.qs.map(q=>`<li><b>${MARK[q.ans]}</b>（${esc(q.choices[q.ans])}）　${esc(q.e)}${q.tip?`<br><span style="color:var(--tip)">現場メモ：${esc(q.tip)}</span>`:""}</li>`).join("")}</ol></div></div>`;
     });
     h += `</section>`;
@@ -300,8 +315,10 @@ function ref(){
 function sources(){
   setNav("src");
   view.innerHTML = `<section class="panel srcs"><h2 style="font-size:20px">出典・注意事項</h2>
-    <p class="note" style="margin:0">問題は下の公開情報をもとに作成しました。シャネル公式は年代表や見分け方の詳細を公表していないため、年代や数値は中古販売店などの解説による目安です。実際の真贋判断は、複数のポイントと専門家の確認で行ってください。図はすべてオリジナルのイメージイラストで、実物の写真やロゴの複製ではありません。</p>
-    <ul>${(window.CQ_SOURCES||[]).map(([n,u]) => `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</li>`).join("")}</ul></section>`;
+    <p class="note" style="margin:0">問題は下の公開情報をもとに作成しました。シャネル公式は年代表や見分け方の詳細を公表していないため、年代や数値は中古販売店などの解説による目安です。実際の真贋判断は、複数のポイントと専門家の確認で行ってください。図はオリジナルのイメージイラストです。</p>
+    <ul>${(window.CQ_SOURCES||[]).map(([n,u]) => `<li>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)}</li>`).join("")}</ul></section>
+    <section class="panel"><h2 style="font-size:20px">写真の出典</h2><p class="note" style="margin:0">写真は自由に利用できるライセンスで公開されている Wikimedia Commons の写真です。表示のため縮小・トリミングしています。シャネル社とは関係のない撮影者による写真です。</p></section>
+    <div class="credits">${Object.keys(PH).map(k => { const p = PH[k]; return `<div class="credit"><img src="${p.f}" alt="${esc(p.n)}" loading="lazy" decoding="async"><div><b>${esc(p.n)}</b>撮影：${esc(p.by)}<br>ライセンス：<a href="${esc(p.lu)}" target="_blank" rel="noopener">${esc(p.lic)}</a><br><a href="${esc(p.src)}" target="_blank" rel="noopener">元の写真を見る</a></div></div>`; }).join("")}</div>`;
   window.scrollTo(0, 0);
 }
 
@@ -312,6 +329,6 @@ document.getElementById("nav-ref").onclick = ref;
 document.getElementById("nav-book").onclick = () => book("all");
 document.getElementById("nav-glos").onclick = glossary;
 document.getElementById("nav-src").onclick = sources;
-document.getElementById("foot").textContent = `収録：${ALL.length}問・${STAGES.length}ステージ（${D.updated}更新）。記録はこの端末のブラウザに保存されます。年代は公式ではなく目安です。図はイメージのイラストです。`;
+document.getElementById("foot").textContent = `収録：${ALL.length}問・${STAGES.length}ステージ（${D.updated}更新）。記録はこの端末のブラウザに保存されます。年代は公式ではなく目安です。写真は Wikimedia Commons（出典は「出典」ページに掲載）、図はイメージのイラストです。`;
 home();
 })();
